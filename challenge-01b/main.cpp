@@ -1,7 +1,6 @@
 #include <iostream>
 #include <fstream>
 #include <map>
-#include <array>
 
 using namespace std;
 
@@ -18,7 +17,7 @@ int main() {
 
     file.close();
 
-    array<int, 3> targets = { -1, -1, -1 };
+    int result = 1;
     int least_common_id = -1;
 
     for (int i = 0; i < 3; i++) {
@@ -31,12 +30,11 @@ int main() {
                 }
             }
         }
-        targets[i] = least_common_id;
+        result *= least_common_id;
         appearances.erase(least_common_id);
         least_common_id = -1;
     }
 
-    int result = targets[0] * targets[1] * targets[2];
     cout << result << endl;
 
     return 0;
