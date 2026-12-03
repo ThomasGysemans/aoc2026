@@ -43,7 +43,7 @@ static string rearrange(const string& program) {
     map<char, int> m = { {'r', 0}, {'o', 0}, {'y', 0}, {'g', 0}, {'b', 0}, {'v', 0} };
 
     for (auto &ch : program) {
-        m.insert_or_assign(ch, m.at(ch) + 1);
+        m[ch] = m.at(ch) + 1;
     }
 
     for (int i = 0; i < m.at('r'); i++) result += 'r';
